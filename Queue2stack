@@ -1,0 +1,47 @@
+#include <iostream>
+#include <stack>
+using namespace std;
+
+int main() {
+    stack<int> stack_in;   // used for enqueue
+    stack<int> stack_out;  // used for dequeue / front
+    int q;
+    cin >> q;
+
+    for (int i = 0; i < q; i++) {
+        int type;
+        cin >> type;
+
+        if (type == 1) {
+            int x;
+            cin >> x;
+            stack_in.push(x); // enqueue
+        } 
+        else if (type == 2) {
+            // Move elements to stack_out if empty
+            if (stack_out.empty()) {
+                while (!stack_in.empty()) {
+                    stack_out.push(stack_in.top());
+                    stack_in.pop();
+                }
+            }
+            if (!stack_out.empty()) {
+                stack_out.pop(); // dequeue
+            }
+        } 
+        else if (type == 3) {
+            // Ensure stack_out has the current front
+            if (stack_out.empty()) {
+                while (!stack_in.empty()) {
+                    stack_out.push(stack_in.top());
+                    stack_in.pop();
+                }
+            }
+            if (!stack_out.empty()) {
+                cout << stack_out.top() << endl;
+            }
+        }
+    }
+
+    return 0;
+}
